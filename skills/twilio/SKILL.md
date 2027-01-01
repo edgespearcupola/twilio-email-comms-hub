@@ -4,7 +4,7 @@ description: "Production Twilio messaging and voice engineering covering fail-cl
 license: MIT
 metadata:
   category: "Customer Messaging And Comms"
-  version: "1.7.4"
+  version: "2.4.0"
 ---
 
 # Twilio
@@ -21,6 +21,16 @@ Apply this skill when working on tasks involving:
 - Generating XML-escaped TwiML `<Response>` payloads safely without string-interpolation injection bugs
 - Configuring Twilio Messaging Services, A2P 10DLC compliance, and asynchronous delivery status callbacks
 - Bounding Twilio Verify OTP attempts and per-destination SMS velocity to block SMS pumping / toll fraud
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-twilio.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/twilio/scripts/check-twilio.mjs --json || node .claude/skills/twilio/scripts/check-twilio.mjs --json || node .cursor/skills/twilio/scripts/check-twilio.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/twilio/scripts/check-twilio.mjs`, `.claude/skills/twilio/scripts/check-twilio.mjs`, or `.cursor/skills/twilio/scripts/check-twilio.mjs`.)*
 
 ## Architecture & Implementation Rules
 

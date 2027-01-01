@@ -4,7 +4,7 @@ description: "Production Telegram Bot & Mini App kit enforcing constant-time `X-
 license: MIT
 metadata:
   category: "Messaging Bots & Mini Apps"
-  version: "1.7.4"
+  version: "2.4.0"
 ---
 
 # Telegram Kit
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Authenticating Telegram Mini App (`WebApp`) `initData` payloads server-side via `WebAppData` HMAC-SHA256 derivation
 - Preventing duplicate bot command side effects using idempotent `update_id` deduplication and per-chat rate limits
 - Respecting Telegram Bot API rate ceilings and fast webhook 200 acknowledgement to avoid retry storms
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-telegram-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --json || node .claude/skills/telegram-kit/scripts/check-telegram-kit.mjs --json || node .cursor/skills/telegram-kit/scripts/check-telegram-kit.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/telegram-kit/scripts/check-telegram-kit.mjs`, `.claude/skills/telegram-kit/scripts/check-telegram-kit.mjs`, or `.cursor/skills/telegram-kit/scripts/check-telegram-kit.mjs`.)*
 
 ## Architecture & Implementation Rules
 
