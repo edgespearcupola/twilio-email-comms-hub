@@ -1,12 +1,10 @@
 {
-  "name": "telegram-kit-skill-tools",
-  "version": "1.7.4",
+  "name": "@edgespearcupola/telegram-kit-check",
+  "version": "2.4.0",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "scripts": {
-    "check": "node scripts/check-telegram-kit.mjs --json",
-    "check:strict": "node scripts/check-telegram-kit.mjs --strict",
-    "check:schema": "node scripts/check-telegram-kit.mjs --schema"
+  "dependencies": {
+    "@tsconfig/strictest": "^2.0.5"
   }
 }
