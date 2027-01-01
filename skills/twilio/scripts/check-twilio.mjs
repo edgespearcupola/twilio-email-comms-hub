@@ -4,6 +4,7 @@
 // Repository Baseline Suite: edgespearcupola/twilio-email-comms-hub (edition 44e959ea6d30)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "twilio";
 const SKILL_TITLE = "Twilio";

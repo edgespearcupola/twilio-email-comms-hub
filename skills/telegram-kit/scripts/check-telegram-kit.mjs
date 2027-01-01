@@ -4,6 +4,7 @@
 // Repository Baseline Suite: edgespearcupola/twilio-email-comms-hub (edition 7ec17d2acf0b)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "telegram-kit";
 const SKILL_TITLE = "Telegram Kit";

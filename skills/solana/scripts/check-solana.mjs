@@ -4,6 +4,7 @@
 // Repository Baseline Suite: edgespearcupola/twilio-email-comms-hub (edition 84dc7683e90b)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "solana";
 const SKILL_TITLE = "Solana";

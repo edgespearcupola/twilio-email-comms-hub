@@ -4,6 +4,7 @@
 // Repository Baseline Suite: edgespearcupola/twilio-email-comms-hub (edition 9ca9457fef8f)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "markdown";
 const SKILL_TITLE = "Markdown";

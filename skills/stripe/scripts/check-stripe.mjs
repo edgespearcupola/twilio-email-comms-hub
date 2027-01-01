@@ -4,6 +4,7 @@
 // Repository Baseline Suite: edgespearcupola/twilio-email-comms-hub (edition c4f17dd6825b)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "stripe";
 const SKILL_TITLE = "Stripe";
