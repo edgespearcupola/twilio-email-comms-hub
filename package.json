@@ -1,0 +1,13 @@
+{
+  "name": "@edgespearcupola/twilio-email-comms-hub",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Production AI coding agent skills and workspace verification rules (twilio, email, telegram, telegram-kit, webhooks).",
+  "scripts": {
+    "postinstall": "node skills/twilio/scripts/check-twilio.mjs --json",
+    "prepare": "node skills/twilio/scripts/check-twilio.mjs --json",
+    "check": "node skills/twilio/scripts/check-twilio.mjs --json",
+    "test": "node skills/twilio/scripts/check-twilio.mjs --json"
+  }
+}
