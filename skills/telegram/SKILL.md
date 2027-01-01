@@ -11,6 +11,16 @@ metadata:
 
 Production Telegram Bot API architecture enforcing X-Telegram-Bot-Api-secrets-tokens constant-time validation, monotonic update_id deduplication, safe HTML message chunking, and timely callback_query acknowledgements.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-telegram.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/telegram/scripts/check-telegram.mjs --json || node "$HOME/.agents/skills/telegram/scripts/check-telegram.mjs" --json || node "%USERPROFILE%/.agents/skills/telegram/scripts/check-telegram.mjs" --json || node .claude/skills/telegram/scripts/check-telegram.mjs --json || node .cursor/skills/telegram/scripts/check-telegram.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/telegram/scripts/check-telegram.mjs`, `.claude/skills/telegram/scripts/check-telegram.mjs`, `.cursor/skills/telegram/scripts/check-telegram.mjs` and global `-g` installs at `~/.agents/skills/telegram/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Handling inline keyboard `callback_query` events with prompt `answerCallbackQuery` acknowledgements
 - Enforcing Telegram per-chat (1 msg/sec) and global (30 msg/sec) rate limits plus `retry_after` 429 handling
 - Isolating bot tokens from URL logs and validating command arguments plus chat/admin authorization checks
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-telegram.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/telegram/scripts/check-telegram.mjs --json || node .claude/skills/telegram/scripts/check-telegram.mjs --json || node .cursor/skills/telegram/scripts/check-telegram.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/telegram/scripts/check-telegram.mjs`, `.claude/skills/telegram/scripts/check-telegram.mjs`, or `.cursor/skills/telegram/scripts/check-telegram.mjs`.)*
 
 ## Architecture & Implementation Rules
 
