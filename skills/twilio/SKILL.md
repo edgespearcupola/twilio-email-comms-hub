@@ -16,10 +16,10 @@ Production Twilio messaging and voice engineering covering fail-closed X-Twilio-
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-twilio.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/twilio/scripts/check-twilio.mjs --json || node "$HOME/.agents/skills/twilio/scripts/check-twilio.mjs" --json || node "%USERPROFILE%/.agents/skills/twilio/scripts/check-twilio.mjs" --json || node .claude/skills/twilio/scripts/check-twilio.mjs --json || node .cursor/skills/twilio/scripts/check-twilio.mjs --json
+node .agents/skills/twilio/scripts/check-twilio.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/twilio/scripts/check-twilio.mjs`, `.claude/skills/twilio/scripts/check-twilio.mjs`, `.cursor/skills/twilio/scripts/check-twilio.mjs` and global `-g` installs at `~/.agents/skills/twilio/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/twilio/scripts/check-twilio.mjs --json` or `node .cursor/skills/twilio/scripts/check-twilio.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-twilio.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
