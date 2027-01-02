@@ -4,7 +4,7 @@ description: "Production Twilio messaging and voice engineering covering fail-cl
 license: MIT
 metadata:
   category: "Customer Messaging And Comms"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Twilio

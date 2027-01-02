@@ -4,7 +4,7 @@ description: "Production Telegram Bot API architecture enforcing X-Telegram-Bot-
 license: MIT
 metadata:
   category: "Customer Messaging And Comms"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Telegram

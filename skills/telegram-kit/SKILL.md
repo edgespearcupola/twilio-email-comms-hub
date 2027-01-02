@@ -4,7 +4,7 @@ description: "Production Telegram Bot & Mini App kit enforcing constant-time `X-
 license: MIT
 metadata:
   category: "Messaging Bots & Mini Apps"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Telegram Kit
