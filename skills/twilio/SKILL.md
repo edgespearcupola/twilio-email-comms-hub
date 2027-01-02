@@ -39,7 +39,7 @@ Apply this skill when working on tasks involving:
 ## Architecture & Implementation Rules
 
 ### 1. Fail-Closed Signature Validation, E.164 Hygiene & TwiML Escaping
-- Verify `X-Twilio-Signature` on every inbound SMS, Voice, and StatusCallback endpoint using Twilio's exact sorted-POST-parameter HMAC-SHA1 Base64 formula compared via `hmac.compare_digest` with `env_mapping["TWILIO_AUTH_TOKEN"]`.
+- Verify `X-Twilio-Signature` on every inbound SMS, Voice, and StatusCallback endpoint using Twilio's exact sorted-POST-parameter HMAC-SHA1 Base64 formula compared via `hmac.compare_digest` with `os.environ["TWILIO_AUTH_TOKEN"]`.
 - Reconstruct the exact external HTTPS URL (scheme, host, path, and query string as configured in Twilio Console) behind reverse proxies rather than hashing internal HTTP loopback URLs.
 - Normalize and reject any destination phone number failing strict E.164 validation (`^\+[1-9]\d{7,14}$`) before invoking Twilio REST APIs or persisting consent records.
 - Construct TwiML XML documents through an explicit XML serializer or `xml.sax.saxutils.escape` so user-supplied SMS text can never break out of `<Message>` or inject rogue `<Dial>` / `<Redirect>` verbs.
@@ -84,7 +84,7 @@ def verify_twilio_webhook(
     signature_header: str | None,
 ) -> bool:
     """Constant-time validation of the X-Twilio-Signature HTTP header."""
-    auth_token = env_mapping.get("TWILIO_AUTH_TOKEN", "")
+    auth_token = os.environ.get("TWILIO_AUTH_TOKEN", "")
     if not auth_token or not signature_header:
         return False
     expected = compute_twilio_signature(public_url, form_params, auth_token)
@@ -123,27 +123,27 @@ def handle_inbound_sms(
 
 ## Twilio Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Twilio modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and Twilio architectural gates (`hmacSha1SignatureAndConstantTimeVerify`, `e164RegexAndOptOutKeywordHandling`, `xmlEscapedBoundedTwimlBuilder`, `noUnescapedTwimlStringInterpolationHygiene`) before modifying files:
+When implementing, refactoring, or auditing Twilio modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and Twilio architectural gates (`hmacSha1SignatureAndConstantTimeVerify`, `e164RegexAndOptOutKeywordHandling`, `xmlEscapedBoundedTwimlBuilder`, `noUnescapedTwimlStringInterpolationHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/twilio/scripts/check-twilio.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/twilio` or `.claude/skills/twilio`, run the corresponding `scripts/check-twilio.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/twilio`, `.claude/skills/twilio`, `.windsurf/skills/twilio`, or `skills/twilio`, replace `.agents/skills/twilio` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`twilioPyprojectReady`, `targetFilesFound`, `hmacSha1SignatureAndConstantTimeVerify`, `e164RegexAndOptOutKeywordHandling`, `xmlEscapedBoundedTwimlBuilder`, `noUnescapedTwimlStringInterpolationHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`twilioPyprojectReady`, `targetFilesFound`, `hmacSha1SignatureAndConstantTimeVerify`, `e164RegexAndOptOutKeywordHandling`, `xmlEscapedBoundedTwimlBuilder`, `noUnescapedTwimlStringInterpolationHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `twilioPyprojectReady`, `targetFilesFound`, `hmacSha1SignatureAndConstantTimeVerify`, `e164RegexAndOptOutKeywordHandling`, `xmlEscapedBoundedTwimlBuilder`, or `noUnescapedTwimlStringInterpolationHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Twilio manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect reverse-proxy URL forwarding, `X-Twilio-Signature` middleware, E.164 validation rules, and SMS opt-out persistence. Run `node .agents/skills/twilio/scripts/check-twilio.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/twilio/scripts/check-twilio.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect reverse-proxy URL forwarding, `X-Twilio-Signature` middleware, E.164 validation rules, and SMS opt-out persistence.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/twilio/scripts/check-twilio.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/twilio/scripts/check-twilio.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

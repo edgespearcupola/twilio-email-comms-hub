@@ -32,7 +32,7 @@ Apply this skill when working on tasks involving:
 - Designing transactional email dispatchers with strict SPF, DKIM signing, and DMARC domain alignment
 - Implementing hard-bounce and spam-complaint suppression lists before sending outbound notifications
 - Adding RFC 8058 `List-Unsubscribe` and `List-Unsubscribe-Post` one-click opt-out headers for bulk mailers
-- Preventing duplicate receipt or passwords-reset emails via deterministic `Idempotency-Key` and `Message-ID` headers
+- Preventing duplicate receipt or password-reset emails via deterministic `Idempotency-Key` and `Message-ID` headers
 - Isolating transactional mail IP pools and subdomains from marketing campaigns to protect sender reputation
 - Validating MIME multipart/alternative (`text/plain` + `text/html`) payload safety and header-injection defenses
 
@@ -92,9 +92,9 @@ export async function dispatchAlignedEmail(
   if (CRLF_RE.test(req.subject) || CRLF_RE.test(req.recipientAddress)) {
     throw new Error('Header injection characters rejected');
   }
-  const fromAddress = runtimeEnv.MAIL_FROM_ADDRESS ?? '', dkimDomain = (runtimeEnv.MAIL_DKIM_DOMAIN ?? '').toLowerCase();
-  const apiUrl = runtimeEnv.MAIL_PROVIDER_URL ?? '', apiKeys = runtimeEnv.MAIL_PROVIDER_API_KEY ?? '';
-  if (!fromAddress || !dkimDomain || !apiUrl || !apiKeys) throw new Error('Missing required MAIL_* environment variables');
+  const fromAddress = process.env.MAIL_FROM_ADDRESS ?? '', dkimDomain = (process.env.MAIL_DKIM_DOMAIN ?? '').toLowerCase();
+  const apiUrl = process.env.MAIL_PROVIDER_URL ?? '', apiKey = process.env.MAIL_PROVIDER_API_KEY ?? '';
+  if (!fromAddress || !dkimDomain || !apiUrl || !apiKey) throw new Error('Missing required MAIL_* environment variables');
 
   const fromDomain = extractDomain(fromAddress);
   if (fromDomain !== dkimDomain && !fromDomain.endsWith(`.${dkimDomain}`)) {
@@ -108,15 +108,15 @@ export async function dispatchAlignedEmail(
   }
   const headers: Record<string, string> = { 'Message-ID': messageId };
   if (req.stream === 'product-updates') {
-    const unsubBase = runtimeEnv.UNSUBSCRIBE_BASE_URL;
+    const unsubBase = process.env.UNSUBSCRIBE_BASE_URL;
     if (!unsubBase) throw new Error('Missing UNSUBSCRIBE_BASE_URL for product-updates stream');
-    headers['List-Unsubscribe'] = `<${unsubBase}?tokens=${idempotencyKey}>`;
+    headers['List-Unsubscribe'] = `<${unsubBase}?token=${idempotencyKey}>`;
     headers['List-Unsubscribe-Post'] = 'List-Unsubscribe=One-Click';
   }
   const res = await fetch(apiUrl, {
     method: 'POST',
     signal: AbortSignal.timeout(8_000),
-    headers: { Authorization: `Bearer ${apiKeys}`, 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
+    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
     body: JSON.stringify({ from: fromAddress, to: req.recipientAddress, subject: req.subject, text: req.textBody, html: req.htmlBody, headers }),
   });
   if (!res.ok) throw new Error(`Mail relay rejected request with HTTP ${res.status}`);
@@ -126,27 +126,27 @@ export async function dispatchAlignedEmail(
 
 ## Email Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Email modules, use the bundled read-only workspace inspector to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and Email architectural gates (`crlfHeaderInjectionAndDkimAlignment`, `suppressionListCheckAndDeterministicMessageId`, `rfc8058OneClickListUnsubscribe`, `noUncheckedSmtpSubjectNewlineHygiene`) before modifying files:
+When implementing, refactoring, or auditing Email modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and Email architectural gates (`crlfHeaderInjectionAndDkimAlignment`, `suppressionListCheckAndDeterministicMessageId`, `rfc8058OneClickListUnsubscribe`, `noUncheckedSmtpSubjectNewlineHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/email/scripts/check-email.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/email` or `.claude/skills/email`, run the corresponding `scripts/check-email.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/email`, `.claude/skills/email`, `.windsurf/skills/email`, or `skills/email`, replace `.agents/skills/email` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`transactionalEmailTsConfigReady`, `targetFilesFound`, `crlfHeaderInjectionAndDkimAlignment`, `suppressionListCheckAndDeterministicMessageId`, `rfc8058OneClickListUnsubscribe`, `noUncheckedSmtpSubjectNewlineHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`transactionalEmailTsConfigReady`, `targetFilesFound`, `crlfHeaderInjectionAndDkimAlignment`, `suppressionListCheckAndDeterministicMessageId`, `rfc8058OneClickListUnsubscribe`, `noUncheckedSmtpSubjectNewlineHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `transactionalEmailTsConfigReady`, `targetFilesFound`, `crlfHeaderInjectionAndDkimAlignment`, `suppressionListCheckAndDeterministicMessageId`, `rfc8058OneClickListUnsubscribe`, or `noUncheckedSmtpSubjectNewlineHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Email manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect DNS SPF/DKIM/DMARC alignment records, suppression tables, and outbound relay retry policies before modifying mailer code. Run `node .agents/skills/email/scripts/check-email.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/email/scripts/check-email.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect DNS SPF/DKIM/DMARC alignment records, suppression tables, and outbound relay retry policies before modifying mailer code.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/email/scripts/check-email.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/email/scripts/check-email.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
