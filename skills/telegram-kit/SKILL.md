@@ -1,6 +1,6 @@
 ---
 name: telegram-kit
-description: "Production Telegram Bot & Mini App kit enforcing constant-time `X-Telegram-Bot-Api-Secret-Token` validation, `WebAppData` HMAC-SHA256 `initData` authentication, `auth_date` expiry, and `update_id` dedup (run `node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --json` first to inspect workspace baseline)"
+description: "Production Telegram Bot & Mini App kit enforcing constant-time `X-Telegram-Bot-Api-Secret-Token` validation, `WebAppData` HMAC-SHA256 `initData` authentication, `auth_date` expiry, and `update_id` dedup."
 license: MIT
 metadata:
   category: "Messaging Bots & Mini Apps"
@@ -11,15 +11,19 @@ metadata:
 
 Production Telegram Bot & Mini App kit enforcing constant-time `X-Telegram-Bot-Api-secrets-tokens` validation, `WebAppData` HMAC-SHA256 `initData` authentication, `auth_date` expiry, and `update_id` dedup.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-telegram-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add edgespearcupola/twilio-email-comms-hub@telegram-kit -y && node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/telegram-kit/scripts/check-telegram-kit.mjs`, `.cursor/skills/telegram-kit/scripts/check-telegram-kit.mjs`, or `.claude/skills/telegram-kit/scripts/check-telegram-kit.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/telegram-kit/scripts/check-telegram-kit.mjs --json` or `node .cursor/skills/telegram-kit/scripts/check-telegram-kit.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-telegram-kit.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

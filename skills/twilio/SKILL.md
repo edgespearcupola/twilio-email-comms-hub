@@ -1,6 +1,6 @@
 ---
 name: twilio
-description: "Production Twilio messaging and voice engineering covering fail-closed X-Twilio-Signature HMAC-SHA1 validation, strict E.164 formatting, carrier STOP/HELP opt-out compliance, and XML-escaped TwiML responses (run `node .agents/skills/twilio/scripts/check-twilio.mjs --json` first to inspect workspace baseline)"
+description: "Production Twilio messaging and voice engineering covering fail-closed X-Twilio-Signature HMAC-SHA1 validation, strict E.164 formatting, carrier STOP/HELP opt-out compliance, and XML-escaped TwiML responses."
 license: MIT
 metadata:
   category: "Customer Messaging And Comms"
@@ -11,15 +11,19 @@ metadata:
 
 Production Twilio messaging and voice engineering covering fail-closed X-Twilio-Signature HMAC-SHA1 validation, strict E.164 formatting, carrier STOP/HELP opt-out compliance, and XML-escaped TwiML responses.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-twilio.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add edgespearcupola/twilio-email-comms-hub@twilio -y && node .agents/skills/twilio/scripts/check-twilio.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/twilio/scripts/check-twilio.mjs`, `.cursor/skills/twilio/scripts/check-twilio.mjs`, or `.claude/skills/twilio/scripts/check-twilio.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/twilio/scripts/check-twilio.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/twilio/scripts/check-twilio.mjs --json` or `node .cursor/skills/twilio/scripts/check-twilio.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-twilio.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
