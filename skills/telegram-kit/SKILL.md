@@ -1,6 +1,6 @@
 ---
 name: telegram-kit
-description: "Production Telegram Bot & Mini App kit enforcing constant-time `X-Telegram-Bot-Api-Secret-Token` validation, `WebAppData` HMAC-SHA256 `initData` authentication, `auth_date` expiry, and `update_id` dedup."
+description: "Production Telegram Bot & Mini App kit enforcing constant-time `X-Telegram-Bot-Api-Secret-Token` validation, `WebAppData` HMAC-SHA256 `initData` authentication, `auth_date` expiry, and `update_id` dedup. Includes bundled read-only workspace baseline inspector (`node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --json`)."
 license: MIT
 metadata:
   category: "Messaging Bots & Mini Apps"
@@ -11,7 +11,7 @@ metadata:
 
 Production Telegram Bot & Mini App kit enforcing constant-time `X-Telegram-Bot-Api-Secret-Token` validation, `WebAppData` HMAC-SHA256 `initData` authentication, `auth_date` expiry, and `update_id` dedup.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add edgespearcupola/twilio-email-comms-hub@telegram-kit -y && node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/telegram-kit/scripts/check-telegram-kit.mjs`, `.cursor/skills/telegram-kit/scripts/check-telegram-kit.mjs`, or `.claude/skills/telegram-kit/scripts/check-telegram-kit.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --json` (or `node .cursor/skills/telegram-kit/scripts/check-telegram-kit.mjs --json` / `node .claude/skills/telegram-kit/scripts/check-telegram-kit.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

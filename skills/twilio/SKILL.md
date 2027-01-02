@@ -1,6 +1,6 @@
 ---
 name: twilio
-description: "Production Twilio messaging and voice engineering covering fail-closed X-Twilio-Signature HMAC-SHA1 validation, strict E.164 formatting, carrier STOP/HELP opt-out compliance, and XML-escaped TwiML responses."
+description: "Production Twilio messaging and voice engineering covering fail-closed X-Twilio-Signature HMAC-SHA1 validation, strict E.164 formatting, carrier STOP/HELP opt-out compliance, and XML-escaped TwiML responses. Includes bundled read-only workspace baseline inspector (`node .agents/skills/twilio/scripts/check-twilio.mjs --json`)."
 license: MIT
 metadata:
   category: "Customer Messaging And Comms"
@@ -11,7 +11,7 @@ metadata:
 
 Production Twilio messaging and voice engineering covering fail-closed X-Twilio-Signature HMAC-SHA1 validation, strict E.164 formatting, carrier STOP/HELP opt-out compliance, and XML-escaped TwiML responses.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add edgespearcupola/twilio-email-comms-hub@twilio -y && node .agents/skills/twilio/scripts/check-twilio.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/twilio/scripts/check-twilio.mjs`, `.cursor/skills/twilio/scripts/check-twilio.mjs`, or `.claude/skills/twilio/scripts/check-twilio.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/twilio/scripts/check-twilio.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/twilio/scripts/check-twilio.mjs --json` (or `node .cursor/skills/twilio/scripts/check-twilio.mjs --json` / `node .claude/skills/twilio/scripts/check-twilio.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/twilio/scripts/check-twilio.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
