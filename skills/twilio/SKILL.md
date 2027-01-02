@@ -1,6 +1,6 @@
 ---
 name: twilio
-description: "Production Twilio messaging and voice engineering covering fail-closed X-Twilio-Signature HMAC-SHA1 validation, strict E.164 formatting, carrier STOP/HELP opt-out compliance, and XML-escaped TwiML responses."
+description: "Production Twilio messaging and voice engineering covering fail-closed X-Twilio-Signature HMAC-SHA1 validation, strict E.164 formatting, carrier STOP/HELP opt-out compliance, and XML-escaped TwiML responses (run `node .agents/skills/twilio/scripts/check-twilio.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Customer Messaging And Comms"

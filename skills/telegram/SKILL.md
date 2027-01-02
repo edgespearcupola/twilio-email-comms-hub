@@ -1,6 +1,6 @@
 ---
 name: telegram
-description: "Production Telegram Bot API architecture enforcing X-Telegram-Bot-Api-Secret-Token constant-time validation, monotonic update_id deduplication, safe HTML message chunking, and timely callback_query acknowledgements."
+description: "Production Telegram Bot API architecture enforcing X-Telegram-Bot-Api-Secret-Token constant-time validation, monotonic update_id deduplication, safe HTML message chunking, and timely callback_query acknowledgements (run `node .agents/skills/telegram/scripts/check-telegram.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Customer Messaging And Comms"

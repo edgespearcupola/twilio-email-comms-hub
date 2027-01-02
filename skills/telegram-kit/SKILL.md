@@ -1,6 +1,6 @@
 ---
 name: telegram-kit
-description: "Production Telegram Bot & Mini App kit enforcing constant-time `X-Telegram-Bot-Api-Secret-Token` validation, `WebAppData` HMAC-SHA256 `initData` authentication, `auth_date` expiry, and `update_id` dedup."
+description: "Production Telegram Bot & Mini App kit enforcing constant-time `X-Telegram-Bot-Api-Secret-Token` validation, `WebAppData` HMAC-SHA256 `initData` authentication, `auth_date` expiry, and `update_id` dedup (run `node .agents/skills/telegram-kit/scripts/check-telegram-kit.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Messaging Bots & Mini Apps"
